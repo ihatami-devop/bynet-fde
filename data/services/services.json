@@ -1,0 +1,25 @@
+{
+  "services": {
+    "api-gateway": {
+      "status": "healthy",
+      "latency_ms": 120
+    },
+    "payment-service": {
+      "status": "degraded",
+      "latency_ms": 4500
+    },
+    "order-service": {
+      "status": "healthy",
+      "latency_ms": 180
+    },
+    "inventory-service": {
+      "status": "down",
+      "latency_ms": null
+    },
+    "database": {
+      "status": "healthy",
+      "latency_ms": 35
+    }
+  },
+  "completed_operations": []
+}
