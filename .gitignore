@@ -1,0 +1,12 @@
+# Ignore all recursively
+**
+
+# Do not ignore sub-directories
+!*/
+
+# Do not ignore
+!.gitignore
+!*.md
+!/docs/workflow.svg
+!*.json
+!*.py
