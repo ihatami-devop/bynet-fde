@@ -7,9 +7,13 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class Schema(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(
+        extra="forbid", # No extra fields allowed
+        str_strip_whitespace=True
+    )
 
 
+# Predefined reusable type of string with minimum length
 NonEmptyText = Annotated[str, Field(min_length=1)]
 
 
