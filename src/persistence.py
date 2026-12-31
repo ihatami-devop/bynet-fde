@@ -7,13 +7,13 @@ from pathlib import Path
 
 from schemas import IncidentState
 
-RUNS_DIR = Path(__file__).resolve().parents[1] / "runs"
+INCIDENTS_DIR = Path(__file__).resolve().parents[1] / "data/incidents"
 
 
 def incident_folder(incident_id: str) -> Path:
     if not re.fullmatch(r"INC-[a-zA-Z0-9-]+", incident_id):
         raise ValueError("Invalid incident ID")
-    return RUNS_DIR / incident_id
+    return INCIDENTS_DIR / incident_id
 
 
 def load_state(incident_id: str) -> IncidentState:

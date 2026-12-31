@@ -10,8 +10,8 @@
 !/docs/workflow.svg
 !*.json
 !*.py
-!/requirements.txt
+!requirements.txt
 !*.svg
 
 # Ignore the following
-/runs/
+/data/incidents/
