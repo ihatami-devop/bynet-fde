@@ -2,7 +2,7 @@ from pathlib import Path
 
 import yaml
 
-from .schemas import IncidentCategory, RunbookMetadata
+from schemas import IncidentCategory, RunbookMetadata
 
 
 RUNBOOK_DIR = Path(__file__).resolve().parents[1] / "data/runbooks"

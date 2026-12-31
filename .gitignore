@@ -11,3 +11,7 @@
 !*.json
 !*.py
 !/requirements.txt
+!*.svg
+
+# Ignore the following
+/runs/

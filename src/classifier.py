@@ -33,16 +33,3 @@ def classify_incident(incident: IncidentInput) -> StructuredIncident:
     if result.service is not None and result.service not in services:
         raise ValueError("The model selected a service outside the catalog.")
     return result
-
-
-if __name__ == "__main__":
-    load_dotenv()
-    if not os.getenv("OPENAI_API_KEY"):
-        raise SystemExit("Set OPENAI_API_KEY before running the classifier.")
-    try:
-        incident = IncidentInput(description=input("Describe the incident: "))
-        print(classify_incident(incident).model_dump_json(indent=2))
-    except OpenAIError as error:
-        raise SystemExit(f"OpenAI request failed: {type(error).__name__}") from error
-    except ValueError as error:
-        raise SystemExit(str(error)) from error

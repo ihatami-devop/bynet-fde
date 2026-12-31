@@ -1,10 +1,7 @@
 import json
 from pathlib import Path
 
-if __package__:
-    from .schemas import IncidentState, RunbookMetadata, ServiceState, ToolArguments, ToolName
-else:
-    from schemas import IncidentState, RunbookMetadata, ServiceState, ToolArguments, ToolName
+from schemas import IncidentState, RunbookMetadata, ServiceState, ToolArguments, ToolName
 
 
 SERVICES_FILE = Path(__file__).resolve().parents[1] / "data/services/services.json"
@@ -77,11 +74,7 @@ def restart_service(incident: IncidentState, runbook: RunbookMetadata) -> str:
     # Commit the simulated recovery and its receipt together.
     services["services"][service] = {"status": "healthy", "latency_ms": 120}
     operations.append(record)
-    temporary = SERVICES_FILE.with_suffix(".tmp")
+    temporary = SERVICES_FILE.with_suffix(".pending")
     temporary.write_text(json.dumps(services, indent=2) + "\n", encoding="utf-8")
     temporary.replace(SERVICES_FILE)
     return incident.operation_id
-
-
-if __name__ == "__main__":
-    print(get_service_health("api-gateway"))

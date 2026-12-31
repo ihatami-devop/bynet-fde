@@ -1,8 +1,8 @@
 {
   "services": {
     "api-gateway": {
-      "status": "healthy",
-      "latency_ms": 120
+      "status": "down",
+      "latency_ms": null
     },
     "payment-service": {
       "status": "degraded",
@@ -10,16 +10,41 @@
     },
     "order-service": {
       "status": "healthy",
-      "latency_ms": 180
+      "latency_ms": 120
     },
     "inventory-service": {
-      "status": "down",
-      "latency_ms": null
+      "status": "healthy",
+      "latency_ms": 120
     },
     "database": {
       "status": "healthy",
       "latency_ms": 35
     }
   },
-  "completed_operations": []
+  "completed_operations": [
+    {
+      "operation_id": "OP-0ee5e72f-f2d9-4d78-845a-6954ac3b8a18",
+      "incident_id": "INC-ba5ea196-5d45-4f6a-bd3a-0e1b835a3532",
+      "service": "inventory-service",
+      "action": "restart_service"
+    },
+    {
+      "operation_id": "OP-d578f76a-d213-47fc-9af4-a815dc0537a7",
+      "incident_id": "INC-d041ffee-6e82-4284-b53c-313bfbd33604",
+      "service": "inventory-service",
+      "action": "restart_service"
+    },
+    {
+      "operation_id": "OP-b9b7c569-cd5d-44d1-bbdb-918f9399e1b8",
+      "incident_id": "INC-d0810ff2-7fc2-492a-a500-6b4a1f23d560",
+      "service": "order-service",
+      "action": "restart_service"
+    },
+    {
+      "operation_id": "OP-0d3454a6-570f-42cb-9235-8512acef9c60",
+      "incident_id": "INC-abd974a9-676a-41fa-9f4e-5f73add15849",
+      "service": "order-service",
+      "action": "restart_service"
+    }
+  ]
 }
